@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeffrey AI Predictor — Haiti (HTG)</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-2: #192237;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f6fc;
+      --muted: #9aa7c0;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --gold: #f59e0b;
+      --tg: #29a9eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #17223b 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .promo-box {
+      margin-top: 14px;
+      background: var(--card-2);
+      border: 1px dashed rgba(245, 158, 11, 0.55);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .promo-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .promo-code {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    .copy-btn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .games-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .game-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .game-btn.active {
+      border-color: var(--accent);
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+    }
+
+    .signal-box {
+      margin-top: 14px;
+      background: var(--card-2);
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .signal-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: #4ade80;
+      margin: 8px 0;
+    }
+
+    .signal-note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .lock-card {
+      display: none;
+      background: linear-gradient(160deg, #1a243b 0%, #121826 100%);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .lock-card.visible {
+      display: block;
+    }
+
+    .lock-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fbbf24;
+      margin-bottom: 8px;
+    }
+
+    .lock-text {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .btn-primary,
+    .btn-tg {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-tg {
+      background: rgba(41, 169, 235, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(41, 169, 235, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="badge">● JEFFREY HAITI • AI AKTIF 🇭🇹</div>
+      <h1>Jeffrey AI Predictor</h1>
+      <p class="subtitle">
+        1 sèl siyal gratis pou chak jwèt. Pou w debloke rès la, rechaje kont ou ak <strong>400 HTG</strong> atravè lyen mwen an ak kòd promo a (nouvo ID <strong>190***</strong>).
+      </p>
+
+      <div class="promo-box">
+        <div>
+          <div class="promo-label">Kòd promo obligatwa</div>
+          <div class="promo-code" id="promoCode">LXS555</div>
+        </div>
+        <button class="copy-btn" id="copyBtn" type="button">Kopye</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="games-title">Chwazi yon jwèt (1 siyal max pou chak jwèt) :</div>
+      <div class="games-grid">
+        <button class="game-btn" data-game="Aviator" type="button">✈️ Aviator</button>
+        <button class="game-btn" data-game="Mines" type="button">💣 Mines</button>
+        <button class="game-btn" data-game="Penalty" type="button">⚽ Penalty</button>
+      </div>
+
+      <div class="signal-box" id="signalBox">
+        <div class="signal-note">Peze sou yon jwèt pou w resevwa sèl siyal gratis ou a.</div>
+      </div>
+    </div>
+
+    <div class="card lock-card" id="lockCard">
+      <div class="lock-title">🔒 Limit 1 siyal la atenn</div>
+      <p class="lock-text">
+        Ou deja resevwa sèl siyal gratis ou sou jwèt sa a. Pou w kontinye resevwa pwochen siyal yo ak <strong>Jeffrey</strong>, kreye nouvo kont ou (ID <strong>190***</strong>) epi rechaje <strong>400 HTG</strong> ak kòd promo <strong>LXS555</strong>.
+      </p>
+      <a
+        class="btn-primary"
+        href="https://reffpa.com/L?tag=d_5978120m_72143c_&site=5978120&ad=72143&r=registration"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        💰 Rechaje 400 HTG (Kòd LXS555)
+      </a>
+      <a
+        class="btn-tg"
+        href="https://t.me/JeffreyHTGbot"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        📩 Ekri Jeffrey (@JeffreyHTGbot)
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const usedSignals = {
+      Aviator: null,
+      Mines: null,
+      Penalty: null
+    };
+
+    const presetSignals = {
+      Aviator: "2.35x",
+      Mines: "3 min • 4 kaz sekirite",
+      Penalty: "Tire anlè agòch"
+    };
+
+    const gameButtons = document.querySelectorAll(".game-btn");
+    const signalBox = document.getElementById("signalBox");
+    const lockCard = document.getElementById("lockCard");
+    const copyBtn = document.getElementById("copyBtn");
+
+    gameButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const game = btn.dataset.game;
+
+        gameButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        if (!usedSignals[game]) {
+          usedSignals[game] = presetSignals[game];
+        }
+
+        signalBox.innerHTML = `
+          <div class="signal-note">Siyal inik • ${game}</div>
+          <div class="signal-value">${usedSignals[game]}</div>
+          <div class="signal-note">Jwèt sa a fin itilize sèl siyal gratis li a. Rechaje <strong>400 HTG</strong> pou w kontinye.</div>
+        `;
+
+        lockCard.classList.add("visible");
+      });
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("LXS555");
+        copyBtn.textContent = "Kopye !";
+        setTimeout(() => {
+          copyBtn.textContent = "Kopye";
+        }, 1500);
+      } catch (e) {
+        copyBtn.textContent = "LXS555";
+      }
+    });
+  </script>
+</body>
+</html>
